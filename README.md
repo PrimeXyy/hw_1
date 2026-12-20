@@ -68,7 +68,7 @@ Because records originate from separate sources (home meters, charging apps, gas
 
 ## Screenshots of Visualizations/Results
 
-> **Note:** The charts below use **illustrative sample data** (clearly badged on every image) to preview the comparison layout before real electricity bills, charging receipts, fuel station prices, and driving logs are collected. Replace the assumptions in [`scripts/generate_charts.py`](scripts/generate_charts.py) once actual records are ready.
+> **Note:** The charts below use **illustrative sample data** (clearly badged on every image) to preview the comparison layout before real electricity bills, charging receipts, fuel station prices, and driving logs are collected. Update the charts once actual records are ready.
 
 ### 1. Energy Cost per Kilometer (EV vs. Hybrid & Gasoline)
 
@@ -111,32 +111,24 @@ Because records originate from separate sources (home meters, charging apps, gas
 
 Tools used and planned for data preparation, analysis, visualization, and documentation:
 
-- **Python (`matplotlib`, `numpy`):** Generating reproducible comparison charts (`scripts/generate_charts.py`)
 - **Spreadsheets:** Cleaning receipts, standardizing units, and building summary comparisons (e.g., Excel / Google Sheets)
 - **SQL:** Structuring, deduplicating, joining, and querying meter, receipt, and driving log tables
+- **Data Visualization / Charting:** Building simple side-by-side visual comparisons (`matplotlib` used for the illustrative previews)
 - **Documentation & Version Control:** Markdown, Git, and GitHub
 
 ## Setup
 
-Clone the repository and (optionally) regenerate the illustrative charts locally:
+This repository currently contains the project documentation (`README.md`) and exported visualization PNGs (`images/`).
 
 ```bash
-# 1. Clone the repository
+# Clone the repository
 git clone https://github.com/PrimeXyy/hw_1.git
 
-# 2. Navigate into the project directory
+# Navigate into the project directory
 cd hw_1
-
-# 3. (Optional) Create a virtual environment and install dependencies
-python3 -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-# 4. Regenerate the 4 PNG charts into images/
-python3 scripts/generate_charts.py
 ```
 
-To plug in real collected data, update the assumption constants at the top of [`scripts/generate_charts.py`](scripts/generate_charts.py) (or replace the script with reads from your cleaned CSV/SQL exports) and re-run step 4.
+As datasets, SQL queries, and spreadsheets are added, instructions for running queries or opening analysis workbooks will be documented here.
 
 > **Note:** Before uploading personal electricity bills, charging receipts, or driving logs to this public repository, remove or anonymize any sensitive personal or billing details.
 
@@ -162,14 +154,11 @@ This project follows the six-step **Data Analysis Lifecycle**:
 ```text
 hw_1/
 ├── README.md                  # Project overview, findings preview, and lifecycle plan
-├── requirements.txt           # Python dependencies for chart generation
 ├── images/                    # Exported visualization PNGs
 │   ├── 01-cost-per-km.png
 │   ├── 02-monthly-cost-peak-offpeak.png
 │   ├── 03-time-refueling-vs-charging.png
 │   └── 04-convenience-decision-matrix.png
-├── scripts/
-│   └── generate_charts.py     # Reproducible chart generator (illustrative assumptions)
 ├── data/                      # (Planned) Anonymized electricity, charging, fuel, and distance records
 ├── sql/                       # (Planned) Data cleaning and comparison queries
 └── spreadsheets/              # (Planned) Analysis workbooks
@@ -185,7 +174,7 @@ hw_1/
 - [ ] **2. Getting the Data:** Collect real electricity bills, charging receipts, fuel prices, distance logs, and time records
 - [ ] **3. Investigating the Data:** Verify cross-source alignment, units, and missing entries
 - [ ] **4. Preparing the Data:** Deduplicate receipts, standardize cost/km and currency, separate home vs. public charging
-- [ ] **5. Analyzing the Data:** Illustrative cost/time comparison charts created (`scripts/generate_charts.py`); awaiting real data
+- [ ] **5. Analyzing the Data:** Illustrative cost/time comparison charts created; awaiting real data
 - [ ] **6. Presenting the Results:** Draft visual summary and decision matrix added; to be updated with real-world findings
 
 ## Credits
