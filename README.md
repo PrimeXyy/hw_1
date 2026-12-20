@@ -68,37 +68,75 @@ Because records originate from separate sources (home meters, charging apps, gas
 
 ## Screenshots of Visualizations/Results
 
-_Visualizations and final results have not been generated yet. Once the analysis phase is complete, exported charts will be stored in an `images/` folder and embedded here._
+> **Note:** The charts below use **illustrative sample data** (clearly badged on every image) to preview the comparison layout before real electricity bills, charging receipts, fuel station prices, and driving logs are collected. Replace the assumptions in [`scripts/generate_charts.py`](scripts/generate_charts.py) once actual records are ready.
 
-### Planned Visual Comparisons
+### 1. Energy Cost per Kilometer (EV vs. Hybrid & Gasoline)
 
-1. **Cost per Kilometer (EV vs. Gasoline):** Side-by-side comparison using standardized currency and units, separating home charging from faster public charging rates.
-2. **Peak vs. Off-Peak Charging Savings:** Breakdown showing monthly cost savings from overnight/off-peak home charging.
-3. **Time Spent Plugged In vs. Refueling:** Comparison of charging time (including long-trip stops) versus time spent at a gas station.
-4. **Practical Decision Takeaways:** Visual summary highlighting when overnight home charging is most cost-effective and when a hybrid/gas vehicle fits better (e.g., daily routes with scarce public chargers).
+![Energy Cost per Kilometer: EV Charging vs. Hybrid and Gasoline](images/01-cost-per-km.png)
+
+- **Key Takeaway:** Under the illustrative rates, EV overnight home off-peak charging (`$0.020/km`, `$24/mo`) is **77% cheaper** than gasoline (`$0.090/km`, `$108/mo`), whereas relying solely on public DC fast charging (`$0.077/km`, `$92/mo`) costs **3.8× more** than home off-peak and exceeds a hybrid (`$0.058/km`, `$69/mo`).
+
+### 2. Peak vs. Off-Peak Charging: 12-Month Cost & Annual Savings
+
+![Peak vs. Off-Peak Charging: 12-Month Cost and Annual Savings](images/02-monthly-cost-peak-offpeak.png)
+
+- **Key Takeaway:** Shifting home charging from peak (`$0.28/kWh`) to overnight off-peak (`$0.12/kWh`) adds **`$392/yr` (`$33/mo`)** in extra annual savings on top of switching from gasoline, for up to **`$1,002/yr`** saved over 14,400 km.
+
+### 3. Time Spent Plugged In vs. at a Gas Station
+
+![Time Spent Plugged In vs. at a Gas Station](images/03-time-refueling-vs-charging.png)
+
+- **Key Takeaway:** Home AC charging takes hours while parked overnight, but requires only ~`1 min` of hands-on plug/unplug effort (`~4 min/mo`). In contrast, public-only DC charging adds substantial active waiting and queue overhead—`~28–40 min` per ~300 km stop (`~112 min/mo`) compared with `~6 min` per gas station fill-up (`~12 min/mo`).
+
+### 4. Practical Decision Guide: EV vs. Hybrid vs. Gasoline
+
+![Practical Decision Guide: EV vs. Hybrid vs. Gasoline](images/04-convenience-decision-matrix.png)
+
+- **Key Takeaway:** Overnight home charging plus abundant public fast chargers makes an EV the strongest overall fit; when home charging is unavailable or public chargers are scarce on daily/long routes, a hybrid or gasoline car often delivers better time convenience or competitive cost per kilometer.
+
+### Illustrative Assumptions
+
+| Parameter | Illustrative Value |
+| :--- | :--- |
+| Monthly distance | `1,200 km/mo` (`14,400 km/yr`) |
+| EV efficiency (wall-to-wheel) | `0.17 kWh/km` (~5.9 km/kWh, incl. charging loss) |
+| Hybrid efficiency | `4.8 L/100 km` (~20.8 km/L) |
+| Gasoline car efficiency | `7.5 L/100 km` (~13.3 km/L) |
+| Home Off-Peak / Peak electricity | `$0.12` / `$0.28` per kWh |
+| Public DC Fast charging | `$0.45` per kWh |
+| Gasoline price | `$1.20` per L |
+| DC Fast / Home AC charging rate | `~140 kW` avg (10–80%) / `7.4 kW` overnight |
 
 ## Technologies
 
-Tools planned for data preparation, analysis, visualization, and documentation:
+Tools used and planned for data preparation, analysis, visualization, and documentation:
 
+- **Python (`matplotlib`, `numpy`):** Generating reproducible comparison charts (`scripts/generate_charts.py`)
 - **Spreadsheets:** Cleaning receipts, standardizing units, and building summary comparisons (e.g., Excel / Google Sheets)
 - **SQL:** Structuring, deduplicating, joining, and querying meter, receipt, and driving log tables
-- **Data Visualization / Charting:** Building simple side-by-side visual comparisons for drivers and fleet managers
 - **Documentation & Version Control:** Markdown, Git, and GitHub
 
 ## Setup
 
-This repository currently holds the project documentation (`README.md`).
+Clone the repository and (optionally) regenerate the illustrative charts locally:
 
 ```bash
-# Clone the repository
+# 1. Clone the repository
 git clone https://github.com/PrimeXyy/hw_1.git
 
-# Navigate into the project directory
+# 2. Navigate into the project directory
 cd hw_1
+
+# 3. (Optional) Create a virtual environment and install dependencies
+python3 -m venv .venv
+source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# 4. Regenerate the 4 PNG charts into images/
+python3 scripts/generate_charts.py
 ```
 
-As datasets, SQL queries, spreadsheets, and chart exports are added, instructions for running queries or opening analysis workbooks will be documented here.
+To plug in real collected data, update the assumption constants at the top of [`scripts/generate_charts.py`](scripts/generate_charts.py) (or replace the script with reads from your cleaned CSV/SQL exports) and re-run step 4.
 
 > **Note:** Before uploading personal electricity bills, charging receipts, or driving logs to this public repository, remove or anonymize any sensitive personal or billing details.
 
@@ -123,25 +161,32 @@ This project follows the six-step **Data Analysis Lifecycle**:
 
 ```text
 hw_1/
-├── README.md        # Project overview and Data Analysis Lifecycle plan
-├── data/            # (Planned) Anonymized electricity, charging, fuel, and distance records
-├── sql/             # (Planned) Data cleaning and comparison queries
-├── spreadsheets/    # (Planned) Analysis workbooks
-└── images/          # (Planned) Exported charts and visual comparisons
+├── README.md                  # Project overview, findings preview, and lifecycle plan
+├── requirements.txt           # Python dependencies for chart generation
+├── images/                    # Exported visualization PNGs
+│   ├── 01-cost-per-km.png
+│   ├── 02-monthly-cost-peak-offpeak.png
+│   ├── 03-time-refueling-vs-charging.png
+│   └── 04-convenience-decision-matrix.png
+├── scripts/
+│   └── generate_charts.py     # Reproducible chart generator (illustrative assumptions)
+├── data/                      # (Planned) Anonymized electricity, charging, fuel, and distance records
+├── sql/                       # (Planned) Data cleaning and comparison queries
+└── spreadsheets/              # (Planned) Analysis workbooks
 ```
 
 ## Status
 
-- **Current Status:** `In Progress — Project Plan & README Complete`
+- **Current Status:** `In Progress — Project Plan & Illustrative Visualizations Complete`
 
 ### Progress Checklist
 
 - [x] **1. Asking the Question:** Defined core cost, time, and convenience questions
-- [ ] **2. Getting the Data:** Collect electricity bills, charging receipts, fuel prices, distance logs, and time records
+- [ ] **2. Getting the Data:** Collect real electricity bills, charging receipts, fuel prices, distance logs, and time records
 - [ ] **3. Investigating the Data:** Verify cross-source alignment, units, and missing entries
 - [ ] **4. Preparing the Data:** Deduplicate receipts, standardize cost/km and currency, separate home vs. public charging
-- [ ] **5. Analyzing the Data:** Compare cost/km, peak vs. off-peak savings, and charging vs. refueling time
-- [ ] **6. Presenting the Results:** Create visual comparisons and practical takeaways for drivers and fleet managers
+- [ ] **5. Analyzing the Data:** Illustrative cost/time comparison charts created (`scripts/generate_charts.py`); awaiting real data
+- [ ] **6. Presenting the Results:** Draft visual summary and decision matrix added; to be updated with real-world findings
 
 ## Credits
 
